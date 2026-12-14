@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="传播学框架理论交互图解：拖动取景框，看看同一事件如何被讲成不同的新闻。">
+<title>新闻框架 · 传播学交互图解</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span class="brand-text">新闻框架 <em>Framing</em></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="章节导航">
+    <a href="#concept">理论</a>
+    <a href="#lab">取景实验</a>
+    <a href="#functions">四功能</a>
+    <a href="#gallery">五框架</a>
+    <a href="#compare">对照</a>
+    <a href="#quiz">测验</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-line"></span> 传播学知识讲解 · 交互图解 01</p>
+        <h1>同一个事件，<br>为什么看起来<span class="underline">完全不一样</span>？</h1>
+        <p class="hero-lead">同一组事实，被框进不同的画面，就会长出不同的标题、不同的责任人、不同的结论。这就是新闻<strong>框架（Framing）</strong>。下面这台取景仪，交给你来操作。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lab">开始取景实验 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#concept">先看 12 秒讲解 <span aria-hidden="true">▸</span></a>
+        </div>
+        <ul class="hero-meta">
+          <li><span>理论基础</span> 戈夫曼 · 恩特曼</li>
+          <li><span>交互方式</span> 拖动 · 点选 · 对照 · 测验</li>
+          <li><span>教学说明</span> 数值为教学模型示意</li>
+        </ul>
+      </div>
+
+      <figure class="machine-card" id="machineCard">
+        <div class="machine-head">
+          <span class="fig-no">FIG. 01</span>
+          <span class="fig-title">新闻取景仪 <i>FRAMING RIG</i></span>
+        </div>
+        <div class="machine-stage" id="machineStage" aria-label="新闻取景仪等距交互图解"></div>
+        <div class="machine-foot">
+          <span class="hint">拖动旋转 · 滚轮缩放 · 点击部件查看说明</span>
+          <span class="readout" id="machineReadout">FRAME · 00</span>
+        </div>
+        <div class="machine-controls" id="machineControls" aria-label="取景仪视角控制">
+          <button data-angle="-0.5" title="左侧视角">左视</button>
+          <button data-angle="0" class="is-active" title="正面视角">正视</button>
+          <button data-angle="0.5" title="右侧视角">右视</button>
+          <button data-reset="1" title="复位视角">↺</button>
+        </div>
+        <div class="part-callout" id="partCallout" hidden>
+          <button class="callout-close" id="calloutClose" aria-label="关闭说明">×</button>
+          <strong id="calloutTitle"></strong>
+          <p id="calloutText"></p>
+        </div>
+      </figure>
+    </div>
+    <a class="scroll-cue" href="#concept" aria-label="向下滚动"><span></span></a>
+  </section>
+
+  <!-- ============ CONCEPT ============ -->
+  <section class="section concept" id="concept">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 01 / 理论底座</p>
+      <h2>框架不是“说什么”，而是“<em>把什么摆到前台</em>”</h2>
+      <p class="section-intro">恩特曼的定义很适合拿来当操作说明：框架就是<strong>选择感知现实的某些方面，并在文本中使之凸显</strong>，从而导向特定的问题定义、因果解释、道德评估与处理建议。</p>
+    </div>
+
+    <div class="concept-grid">
+      <article class="concept-card">
+        <span class="card-index">01</span>
+        <h3>戈夫曼：我们一直在“取景”</h3>
+        <p>框架最初是认知层面的解释结构。人不是先看到纯粹的事实再贴上一个框，而是持续用框架去组织经验；换一个框，同一件事就变成另一件事。</p>
+        <p class="card-note">来源：Goffman, <i>Frame Analysis</i>, 1974</p>
+      </article>
+      <article class="concept-card">
+        <span class="card-index">02</span>
+        <h3>恩特曼：选择 + 凸显</h3>
+        <p>媒体从“可被讲述的事实”里挑一些、放大一些，让某种理解显得自然。被省略的部分同样重要——它决定了读者想不到什么。</p>
+        <p class="card-note">来源：Entman, <i>J. of Communication</i>, 1993, 43(4), 51–58</p>
+      </article>
+      <article class="concept-card">
+        <span class="card-index">03</span>
+        <h3>它和议程设置不一样</h3>
+        <p>议程设置关心媒体让读者<strong>想什么</strong>；框架关心媒体让读者<strong>怎么想</strong>。前者是“议题排行榜”，后者是“同一议题的讲法”。二者在属性层面会交汇。</p>
+        <p class="card-note">来源：McCombs & Shaw, 1972；Cohen, 1963</p>
+      </article>
+    </div>
+
+    <div class="concept-media">
+      <figure>
+        <img src="assets/cover.png" alt="同一事件被四种新闻框架包围的示意图" loading="lazy">
+        <figcaption>图 1｜同一事件可以被不同框架包围。图片为本页自制教学示意。</figcaption>
+      </figure>
+      <aside class="media-aside">
+        <h3>先把这三个动词记住</h3>
+        <ol class="verb-list">
+          <li><span>选择</span> 哪些事实进入报道</li>
+          <li><span>凸显</span> 哪一个细节被放在标题里</li>
+          <li><span>省略</span> 哪些事实始终没有出场</li>
+        </ol>
+        <p>接下来你会亲手完成这三步，并看到右边“读者的想法”怎样跟着变。</p>
+      </aside>
+    </div>
+
+    <div class="video-block">
+      <div class="video-copy">
+        <p class="kicker">12 秒动画讲解</p>
+        <h3>从“选择”到“结论”，只要三步</h3>
+        <p>这段本地生成的动画短片把本页最核心的机制压缩成四个画面。也可以直接跳过，去做下面的取景实验。</p>
+        <div class="video-chapters" id="videoChapters">
+          <button data-time="0">00 概念</button>
+          <button data-time="2.5">01 三件事</button>
+          <button data-time="5.4">02 五框架</button>
+          <button data-time="8.6">03 小结</button>
+        </div>
+      </div>
+      <div class="video-player" id="videoPlayer">
+        <video id="explainer" src="assets/framing-explainer.mp4" preload="metadata" playsinline muted poster="assets/cover.png"></video>
+        <button class="video-bigplay" id="videoBigPlay" aria-label="播放讲解视频">▶</button>
+        <div class="video-controls">
+          <button class="video-play" id="videoPlay" aria-label="播放或暂停">▶</button>
+          <div class="video-track" id="videoTrack"><span id="videoBuffered"></span><span id="videoPlayed"></span></div>
+          <span class="video-time" id="videoTime">0:00 / 0:12</span>
+          <button class="video-download" id="videoDownload" aria-label="下载讲解视频" title="下载视频">↓</button>
+        </div>
+        <div class="video-error" id="videoError" hidden>
+          视频未能自动播放？<button id="videoRetry">重新加载</button> 或
+          <button id="videoDownloadText">下载后本地播放</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAB ============ -->
+  <section class="section lab" id="lab">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 02 / 核心实验</p>
+      <h2>你来当一次编辑：<em>把事实框进报道</em></h2>
+      <p class="section-intro">下面是一个虚构事件：<strong>某市中心街区试点“无车步行街”满月</strong>。左侧是可供选择的事实，中间的取景框决定哪些事实被看见，右侧会实时生成一条“报道”与读者反应模型。</p>
+    </div>
+
+    <div class="lab-shell">
+      <aside class="lab-panel lab-left">
+        <div class="panel-head">
+          <h3>事实清单</h3>
+          <span id="factCounter" class="counter">0 / 10</span>
+        </div>
+        <p class="panel-hint">点击条目或画面中的圆点，把它放进 / 拿出取景框。</p>
+        <div class="fact-list" id="factList" role="group" aria-label="事实清单"></div>
+
+        <div class="preset-block">
+          <h4>一键切换新闻框架</h4>
+          <p class="panel-hint">观察标题、归因和读者反应如何一起改变。</p>
+          <div class="preset-list" id="presetList"></div>
+        </div>
+      </aside>
+
+      <div class="lab-stage">
+        <div class="stage-toolbar">
+          <span class="frame-badge" id="frameBadge">自由取景</span>
+          <span class="stage-hint">拖动取景框 · 拖动右下角缩放 · 点击现场元素</span>
+          <button class="mini-btn" id="autoTour">▶ 自动演示</button>
+          <button class="mini-btn" id="resetView">复位</button>
+        </div>
+        <div class="scene-wrap" id="sceneWrap">
+          <svg id="scene" viewBox="0 0 900 560" role="img" aria-label="无车步行街事件现场的可选事实插画">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F3EFE5"/><stop offset="100%" stop-color="#EAE4D6"/>
+              </linearGradient>
+              <pattern id="roadPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M0 28 L28 0" stroke="#DAD3C3" stroke-width="1"/>
+              </pattern>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3B352A" flood-opacity="0.14"/>
+              </filter>
+              <mask id="vfMask">
+                <rect x="0" y="0" width="900" height="560" fill="white"/>
+                <rect id="vfHole" x="96" y="146" width="452" height="308" rx="6" fill="black"/>
+              </mask>
+            </defs>
+
+            <rect x="0" y="0" width="900" height="560" fill="url(#sky)"/>
+            <!-- background skyline -->
+            <g class="skyline">
+              <rect x="24" y="104" width="116" height="152" rx="3"/>
+              <rect x="150" y="62" width="90" height="194" rx="3"/>
+              <rect x="250" y="126" width="140" height="130" rx="3"/>
+              <rect x="400" y="80" width="110" height="176" rx="3"/>
+              <rect x="520" y="112" width="150" height="144" rx="3"/>
+              <rect x="680" y="58" width="96" height="198" rx="3"/>
+              <rect x="786" y="134" width="94" height="122" rx="3"/>
+              <g class="windows">
+                <path d="M44 130h14v12H44z M76 130h14v12H76z M44 160h14v12H44z M76 160h14v12H76z"/>
+                <path d="M170 92h14v14h-14z M204 92h14v14h-14z M170 126h14v14h-14z M204 126h14v14h-14z"/>
+                <path d="M424 108h14v14h-14z M460 108h14v14h-14z M424 144h14v14h-14z M460 144h14v14h-14z"/>
+                <path d="M704 88h14v14h-14z M736 88h14v14h-14z M704 124h14v14h-14z M736 124h14v14h-14z"/>
+              </g>
+            </g>
+            <rect x="0" y="256" width="900" height="304" fill="#E9E3D5"/>
+            <rect x="0" y="256" width="900" height="304" fill="url(#roadPattern)" opacity=".5"/>
+            <path d="M0 292 H900" class="ground-line"/>
+            <path d="M0 470 H900" class="ground-line"/>
+            <path d="M470 280 V560" class="ground-line dashed"/>
+            <path d="M120 300 Q150 270 190 300" class="tree"/>
+            <path d="M690 300 Q720 264 760 300" class="tree"/>
+
+            <!-- fact: policy document -->
+            <g class="fact" data-id="policy" tabindex="0" role="button" aria-label="试点方案文件" transform="translate(576 76)">
+              <rect x="0" y="0" width="82" height="58" rx="4" class="paper-shape" filter="url(#softShadow)"/>
+              <path d="M12 16h50 M12 28h44 M12 40h38" class="paper-rule"/>
+              <circle cx="70" cy="48" r="12" class="fact-dot"/><text x="70" y="52" class="fact-num">1</text>
+            </g>
+            <!-- fact: camera -->
+            <g class="fact" data-id="camera" tabindex="0" role="button" aria-label="执法记录设备" transform="translate(510 168)">
+              <path d="M4 40 V14 q0-6 6-6 h26 q6 0 6 6 v26 z" class="device"/>
+              <circle cx="22" cy="24" r="8" class="lens"/>
+              <path d="M22 40 v14" class="device-stem"/>
+              <circle cx="44" cy="10" r="12" class="fact-dot"/><text x="44" y="14" class="fact-num">2</text>
+            </g>
+            <!-- fact: sign -->
+            <g class="fact" data-id="sign" tabindex="0" role="button" aria-label="新设禁停牌" transform="translate(74 176)">
+              <path d="M30 48 V112" class="post"/>
+              <circle cx="30" cy="30" r="26" class="sign"/>
+              <path d="M20 38 L40 22 M22 22 L38 38" class="sign-cross"/>
+              <circle cx="54" cy="14" r="12" class="fact-dot"/><text x="54" y="18" class="fact-num">3</text>
+            </g>
+            <!-- fact: data -->
+            <g class="fact" data-id="data" tabindex="0" role="button" aria-label="投诉量上升曲线" transform="translate(742 152)">
+              <rect x="0" y="0" width="122" height="82" rx="6" class="chart"/>
+              <path d="M14 66 H108 M14 66 V12" class="chart-axis"/>
+              <path d="M18 58 L42 50 L64 52 L86 32 L106 18" class="chart-line"/>
+              <circle cx="106" cy="18" r="4" class="chart-peak"/>
+              <circle cx="112" cy="4" r="12" class="fact-dot"/><text x="112" y="8" class="fact-num">4</text>
+            </g>
+            <!-- fact: quarrel -->
+            <g class="fact" data-id="quarrel" tabindex="0" role="button" aria-label="城管与摊贩争执" transform="translate(360 300)">
+              <g class="person"><circle cx="22" cy="10" r="10"/><path d="M22 20 v34 M22 26 l-14 12 M22 26 l16 10"/></g>
+              <g class="person person-alt"><circle cx="78" cy="12" r="10"/><path d="M78 22 v32 M78 28 l-14 12 M78 28 l14 10"/></g>
+              <path d="M36 6 l10-6 M64 6 l-10-6" class="spark"/>
+              <circle cx="100" cy="2" r="12" class="fact-dot"/><text x="100" y="6" class="fact-num">5</text>
+            </g>
+            <!-- fact: bikes -->
+            <g class="fact" data-id="bikes" tabindex="0" role="button" aria-label="挤占人行道的共享单车" transform="translate(128 372)">
+              <g class="bike"><circle cx="18" cy="34" r="11"/><circle cx="60" cy="34" r="11"/><path d="M18 34 L34 14 L52 34 M34 14 h14 M60 34 L48 14"/></g>
+              <g class="bike"><circle cx="76" cy="38" r="10"/><circle cx="112" cy="38" r="10"/><path d="M76 38 L90 20 L104 38 M90 20 h10"/></g>
+              <circle cx="128" cy="6" r="12" class="fact-dot"/><text x="128" y="10" class="fact-num">6</text>
+            </g>
+            <!-- fact: elder -->
+            <g class="fact" data-id="elder" tabindex="0" role="button" aria-label="绕行的老人" transform="translate(282 410)">
+              <circle cx="20" cy="12" r="9" class="person-head"/>
+              <path d="M20 21 v28 M20 28 l-14 14 M20 28 l16 10 M20 49 l-10 18 M20 49 l12 18" class="person-stroke"/>
+              <path d="M-4 70 q12-8 24 0" class="cane"/>
+              <circle cx="52" cy="2" r="12" class="fact-dot"/><text x="52" y="6" class="fact-num">7</text>
+            </g>
+            <!-- fact: rider -->
+            <g class="fact" data-id="rider" tabindex="0" role="button" aria-label="停下看手机的外卖员" transform="translate(404 424)">
+              <circle cx="18" cy="10" r="9" class="person-head"/>
+              <path d="M18 19 v28 M18 26 l-12 10 M18 26 l14 8" class="person-stroke"/>
+              <rect x="26" y="24" width="14" height="20" rx="2" class="phone"/>
+              <circle cx="52" cy="2" r="12" class="fact-dot"/><text x="52" y="6" class="fact-num">8</text>
+            </g>
+            <!-- fact: merchant -->
+            <g class="fact" data-id="merchant" tabindex="0" role="button" aria-label="半关卷帘门的商户" transform="translate(622 380)">
+              <rect x="0" y="0" width="104" height="86" rx="3" class="shop"/>
+              <path d="M8 12 H96 M8 24 H96 M8 36 H96 M8 48 H64" class="shutter"/>
+              <path d="M70 60 q16-12 30 0" class="sad-mouth"/>
+              <circle cx="114" cy="4" r="12" class="fact-dot"/><text x="114" y="8" class="fact-num">9</text>
+            </g>
+            <!-- fact: cost -->
+            <g class="fact" data-id="cost" tabindex="0" role="button" aria-label="养护预算表" transform="translate(760 350)">
+              <rect x="0" y="0" width="108" height="70" rx="5" class="chart"/>
+              <path d="M12 18 H96 M12 34 H80 M12 50 H92" class="paper-rule"/>
+              <text x="54" y="64" class="cost-text">¥ 8万/月</text>
+              <circle cx="108" cy="-8" r="12" class="fact-dot"/><text x="108" y="-4" class="fact-num">10</text>
+            </g>
+
+            <!-- viewfinder -->
+            <g id="viewfinderGroup">
+              <rect id="viewfinderShade" x="0" y="0" width="900" height="560" fill="#1F2328" opacity="0.11" mask="url(#vfMask)" pointer-events="none"/>
+              <rect id="viewfinder" x="96" y="146" width="452" height="308" rx="6" pointer-events="all"/>
+              <g id="viewHandles" pointer-events="all">
+                <rect class="vf-handle vf-move" data-h="move" x="96" y="126" width="452" height="34" rx="6"/>
+                <circle class="vf-handle vf-resize" data-h="resize" cx="548" cy="454" r="14"/>
+              </g>
+              <path class="vf-corner" d="M96 168 V146 H118 M526 146 H548 V168 M96 432 V454 H118 M526 454 H548 V432"/>
+              <text id="vfLabel" class="vf-label" x="100" y="140">取景框 · 拖动顶部移动</text>
+            </g>
+          </svg>
+          <div class="scene-tip" id="sceneTip" hidden></div>
+        </div>
+        <div class="stage-footer">
+          <label class="slider-label">强调程度 <input type="range" id="emphasis" min="0" max="100" value="55"></label>
+          <span class="stage-count" id="inFrameCount">镜头内 0 条事实</span>
+          <span class="stage-model">教学模型示意 · 非实测数据</span>
+        </div>
+      </div>
+
+      <aside class="lab-panel lab-right">
+        <div class="panel-head">
+          <h3>生成的报道</h3>
+          <span id="paperStamp" class="counter">00 / 10</span>
+        </div>
+        <article class="newspaper" id="paper">
+          <div class="paper-top"><span id="paperTag">自由取景</span><span>城市晨报 · 本地</span></div>
+          <h4 id="paperHeadline">拖动取景框，开始构造报道</h4>
+          <p class="paper-lead" id="paperLead">被框进来的事实会成为标题和导语；留在外面的事实不会出现在报道里。</p>
+          <div class="paper-body" id="paperBody"></div>
+        </article>
+        <div class="meters" id="meters">
+          <div class="meter"><span class="meter-name">情绪温度</span><div class="meter-track"><span data-meter="emotion"></span></div><b data-value="emotion">0</b></div>
+          <div class="meter"><span class="meter-name">政策支持度</span><div class="meter-track"><span data-meter="support"></span></div><b data-value="support">0</b></div>
+          <div class="meter"><span class="meter-name">公共关注度</span><div class="meter-track"><span data-meter="attention"></span></div><b data-value="attention">0</b></div>
+        </div>
+        <div class="attribution">
+          <span class="attr-label">读者会把原因归给</span>
+          <div class="attr-pills" id="attrPills"></div>
+        </div>
+        <div class="takeaway"><span>读者最可能记住</span><strong id="memoryLine">——</strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ FOUR FUNCTIONS ============ -->
+  <section class="section functions" id="functions">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 03 / 恩特曼四功能</p>
+      <h2>拿到一篇报道，<em>拆开看这四件事</em></h2>
+      <p class="section-intro">恩特曼把“框架做了什么”拆成四项功能。点选一个功能，会在上方生成的报道里标出对应句子；再点一次取消。</p>
+    </div>
+    <div class="function-layout">
+      <div class="function-list" id="functionList">
+        <button class="function-card" data-fn="define" style="--fn:#C4483B"><span>01</span><h3>定义问题</h3><p>这件事被说成“什么问题”？</p></button>
+        <button class="function-card" data-fn="cause" style="--fn:#3A6EA5"><span>02</span><h3>诊断原因</h3><p>是谁或什么造成了它？</p></button>
+        <button class="function-card" data-fn="moral" style="--fn:#7B5E9E"><span>03</span><h3>道德评判</h3><p>谁被赞美、谁被责备？</p></button>
+        <button class="function-card" data-fn="remedy" style="--fn:#4F7A5B"><span>04</span><h3>提出对策</h3><p>报道建议怎么办？</p></button>
+      </div>
+      <aside class="function-detail" id="functionDetail">
+        <p class="detail-kicker">FUNCTION 01</p>
+        <h3 id="detailTitle">定义问题</h3>
+        <p id="detailText">选择一个功能，查看它在当前报道中的具体句子。</p>
+        <div class="detail-example" id="detailExample">当前报道尚未生成，先去取景实验里选几条事实。</div>
+        <button class="mini-btn" id="goLabBtn">回到取景实验 →</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 04 / 五种通用新闻框架</p>
+      <h2>这五种讲法，<em>新闻里最常见</em></h2>
+      <p class="section-intro">Semetko 与 Valkenburg（2000）通过内容分析归纳出五类跨议题的通用新闻框架。点卡片可以直接用该框架重新取景。</p>
+    </div>
+    <div class="frame-gallery" id="frameGallery"></div>
+    <figure class="gallery-static">
+      <img src="assets/frames-compare.png" alt="同一事件的两版报纸报道对比" loading="lazy">
+      <figcaption>图 2｜同一事件的两版报道：左边强调冲突，右边强调经济后果。图片为本页自制教学示意。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section compare" id="compare">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 05 / 对照实验</p>
+      <h2>把两版报道放在一起，<em>差异就藏不住了</em></h2>
+      <p class="section-intro">拖动中缝，看同一事件怎样被写成两种完全不同的故事。注意：两边使用的事实都真实存在，差别在于选择了谁、放在哪里。</p>
+    </div>
+    <div class="compare-shell">
+      <div class="compare-view" id="compareView">
+        <div class="compare-layer compare-a">
+          <div class="compare-paper">
+            <span class="compare-tag" style="--c:var(--red)">冲突框架</span>
+            <h3>单车围堵步行街，城管与摊贩再起争执</h3>
+            <p>现场一度混乱，双方互相指责。目击者称争吵持续约二十分钟，路人被迫绕行。管理方表示将加大处罚力度。</p>
+            <ul><li>突出人物对立</li><li>强调情绪与现场</li><li>对策落在“处罚”</li></ul>
+          </div>
+        </div>
+        <div class="compare-layer compare-b">
+          <div class="compare-paper">
+            <span class="compare-tag" style="--c:var(--green)">经济后果框架</span>
+            <h3>步行街改造试点满月：商户客流回升 18%</h3>
+            <p>新划定的停车区腾出人行空间，清理与维护月均支出约 8 万元。运营企业被要求优化投放，商户对下一步安排看法不一。</p>
+            <ul><li>突出成本与收益</li><li>引用数据与商户</li><li>对策落在“优化投放”</li></ul>
+          </div>
+        </div>
+        <div class="compare-handle" id="compareHandle"><span>||</span></div>
+      </div>
+      <div class="compare-controls">
+        <span>冲突框架</span>
+        <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="两版报道对照比例">
+        <span>经济后果框架</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section quiz" id="quiz">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-line"></span> 06 / 小测验</p>
+      <h2>你有没有<em>看见框架</em>？</h2>
+      <p class="section-intro">五道题，检验你是不是已经能从一段话里认出框架的痕迹。</p>
+    </div>
+    <div class="quiz-shell">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-top"><span id="quizProgress">1 / 5</span><span id="quizScore">得分 0</span></div>
+        <h3 id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden></div>
+        <button class="btn btn-primary" id="quizNext" hidden>下一题 →</button>
+      </div>
+      <aside class="quiz-aside">
+        <span class="quiz-aside-mark">?</span>
+        <h3>一个判断口诀</h3>
+        <p>问自己三句：<strong>它把什么当成问题？把原因归给谁？希望我们怎么办？</strong> 三个答案连起来，就是这篇报道的框架。</p>
+        <p class="quiz-note">提示：题目围绕恩特曼四功能、片段式／主题式框架和五种通用框架。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ OUTRO ============ -->
+  <section class="section outro" id="sources">
+    <div class="outro-grid">
+      <div>
+        <p class="kicker"><span class="kicker-line"></span> 带走这三句话</p>
+        <ol class="takeaways">
+          <li><strong>框架不等于造假。</strong>被选中的事实仍然真实，但“只看见这些事实”会改变判断。</li>
+          <li><strong>省略也是一种表达。</strong>没进入画面的人与原因，往往正是最需要追问的部分。</li>
+          <li><strong>媒介素养从提问开始。</strong>定义、归因、评判、对策——四问之后，你就不再只是被取景的人。</li>
+        </ol>
+      </div>
+      <div class="source-box">
+        <h3>资料依据</h3>
+        <ul>
+          <li>Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. <i>Journal of Communication</i>, 43(4), 51–58.</li>
+          <li>Goffman, E. (1974). <i>Frame Analysis</i>. Harper & Row.</li>
+          <li>Semetko, H. A. & Valkenburg, P. M. (2000). Framing European politics. <i>Journal of Communication</i>, 50(2), 93–116.</li>
+          <li>Iyengar, S. (1991). <i>Is Anyone Responsible?</i> University of Chicago Press.</li>
+          <li>McCombs, M. E. & Shaw, D. L. (1972). The agenda-setting function of mass media. <i>Public Opinion Quarterly</i>, 36(2), 176–187.</li>
+        </ul>
+        <p class="source-note">教学简化说明：事件、人物、报道文本与右侧读数均为本页自建的教学模型，用于展示机制，不代表真实媒体调查或实证结果。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="mission-hud" id="missionHud" aria-label="互动任务进度">
+  <button class="mission-toggle" id="missionToggle" aria-expanded="true">
+    <span class="mission-ring" id="missionRing"><i id="missionRingText">0/5</i></span>
+    <span class="mission-label">互动任务 <b id="missionCount">0 / 5</b></span>
+    <span class="mission-chevron" id="missionChevron">⌄</span>
+  </button>
+  <ul class="mission-list" id="missionList">
+    <li data-mission="frame"><span>01</span>拖动取景框，改写报道</li>
+    <li data-mission="preset"><span>02</span>切换一种新闻框架</li>
+    <li data-mission="function"><span>03</span>标注一个恩特曼功能</li>
+    <li data-mission="compare"><span>04</span>拖动两版报道中缝</li>
+    <li data-mission="quiz"><span>05</span>完成五题小测</li>
+  </ul>
+</aside>
+
+<footer class="footer">
+  <span>传播学交互图解 · 作业 3 / Vibe Coding</span>
+  <span>文字 + 图片 + 视频 + HTML · 纯前端本地运行</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="inline-video.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
